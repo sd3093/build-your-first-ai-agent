@@ -146,6 +146,8 @@ Now do the labs below — keep this page open next to your code.
 
 - ✅ **Build & ship it:**
   1. **Run it locally** — `streamlit run app.py`, validate an idea *you* care about, download the PDF. *(Codespaces pops up a preview; or use the **Ports** tab → port 8501.)*
+     The app uses a light, neutral theme with text-based agent statuses. Research
+     logs are collapsed by default; expand the status panel to inspect them.
   2. **Push to GitHub** — commit & push to your (public) fork. Source Control panel → Commit → Sync/Push  *(or `git add -A && git commit -m "my agent" && git push`)*.
   3. **Deploy free on Streamlit Cloud** — `share.streamlit.io` → sign in with GitHub → pick your repo + `app.py` → under **Secrets** add `GEMINI_API_KEY = "your-key"` → Deploy → public URL.
   - *Hint: deploy reads your code from GitHub — push step 2 before deploying, and push again whenever you change the code.*

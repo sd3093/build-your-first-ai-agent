@@ -32,7 +32,7 @@ load_dotenv()
 
 st.set_page_config(
     page_title="Startup Idea Validator",
-    page_icon="🎯",
+    page_icon=":material/analytics:",
     layout="wide",
 )
 
@@ -130,7 +130,7 @@ _init_state()
 # Sidebar
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.title("⚙️ Settings")
+    st.title("Settings")
 
     st.subheader("Model")
     model = st.selectbox(
@@ -151,21 +151,21 @@ with st.sidebar:
     max_results = st.slider("Max search results per agent", 3, 10, 6)
 
     st.divider()
-    st.subheader("🔑 API Keys")
+    st.subheader("API access")
     gemini_ok = bool(os.getenv("GEMINI_API_KEY"))
-    st.write(f"Gemini: {'✅' if gemini_ok else '❌'}")
+    st.write(f"Gemini: {'Configured' if gemini_ok else 'Not configured'}")
     st.caption("Web search uses DuckDuckGo — no key needed.")
     if not gemini_ok:
         st.caption("Add `GEMINI_API_KEY` to your `.env`, then restart Streamlit.")
 
     st.divider()
-    st.subheader("🕘 History")
+    st.subheader("History")
     if not st.session_state.history:
         st.caption("No validations yet.")
     else:
         for i, item in enumerate(reversed(st.session_state.history)):
             label = item["idea"][:42] + ("…" if len(item["idea"]) > 42 else "")
-            if st.button(f"📄 {label}", key=f"hist-{i}", use_container_width=True):
+            if st.button(label, key=f"hist-{i}", use_container_width=True):
                 st.session_state.current_idea = item["idea"]
                 st.session_state.bull_md = item["bull_md"]
                 st.session_state.bear_md = item["bear_md"]
@@ -218,7 +218,7 @@ with st.form("idea_form", clear_on_submit=False):
         )
 
     submitted = st.form_submit_button(
-        "🚀 Validate Idea",
+        "Validate idea",
         type="primary",
         use_container_width=True,
         disabled=st.session_state.running or not gemini_ok,
@@ -285,7 +285,7 @@ if submitted and idea.strip():
         "max_results": max_results,
     }
 
-    status = st.status("🧠 Crew is working — Optimist → Skeptic → Strategist…", expanded=True)
+    status = st.status("Research in progress: Optimist, Skeptic, then Strategist", expanded=False)
     log_placeholder = status.empty()
 
     result_box: dict = {"done": False}
@@ -319,13 +319,13 @@ if submitted and idea.strip():
                 agent_cards(active=None, done={"optimist", "skeptic", "strategist"})
 
     if "todo" in result_box:
-        status.update(label="🔨 One step left — finish the current lab", state="error")
+        status.update(label="Setup incomplete: finish the current lab", state="error")
         st.session_state.error_msg = result_box["todo"]
     elif "error" in result_box:
-        status.update(label=f"❌ Failed: {result_box['error']}", state="error")
+        status.update(label=f"Failed: {result_box['error']}", state="error")
         st.session_state.error_msg = result_box["error"]
     else:
-        status.update(label="✅ Crew finished", state="complete")
+        status.update(label="Research complete", state="complete")
         outputs = result_box.get("task_outputs", [])
         # Expect 3 outputs: bull, bear, memo
         if len(outputs) >= 3:
@@ -366,7 +366,7 @@ if (st.session_state.memo_md or st.session_state.bull_md) and not st.session_sta
     st.markdown(
         f"""
         <div class="result-card">
-            <div class="title">🎯 Validation Result</div>
+            <div class="title">Validation result</div>
             <div class="idea">{st.session_state.current_idea}</div>
         </div>
         """,
@@ -377,7 +377,7 @@ if (st.session_state.memo_md or st.session_state.bull_md) and not st.session_sta
         verdict_pill(st.session_state.memo_md)
 
     if st.session_state.memo_path:
-        st.caption(f"💾 Saved to `{st.session_state.memo_path}`")
+        st.caption(f"Saved to `{st.session_state.memo_path}`")
 
     _, dl_md_col, dl_pdf_col = st.columns([4, 1, 1])
 
@@ -389,7 +389,7 @@ if (st.session_state.memo_md or st.session_state.bull_md) and not st.session_sta
 
     with dl_md_col:
         st.download_button(
-            "⬇️ .md",
+            "Markdown",
             data=st.session_state.memo_md,
             file_name=f"{base_filename}.md",
             mime="text/markdown",
@@ -403,7 +403,7 @@ if (st.session_state.memo_md or st.session_state.bull_md) and not st.session_sta
                 footer = f"Generated {datetime.now().strftime('%Y-%m-%d')} · CrewAI Idea Validator"
                 pdf_bytes = markdown_to_pdf_bytes(st.session_state.memo_md, footer=footer)
                 st.download_button(
-                    "⬇️ PDF",
+                    "PDF",
                     data=pdf_bytes,
                     file_name=f"{base_filename}.pdf",
                     mime="application/pdf",
@@ -414,12 +414,12 @@ if (st.session_state.memo_md or st.session_state.bull_md) and not st.session_sta
                 st.error(f"PDF error: {e}")
         else:
             st.download_button(
-                "⬇️ PDF", data=b"", file_name="x.pdf",
+                "PDF", data=b"", file_name="x.pdf",
                 use_container_width=True, disabled=True,
             )
 
     tab_memo, tab_bull, tab_bear = st.tabs(
-        ["🎯 Memo", "🚀 Bull Case", "🔪 Bear Case"]
+        ["Decision memo", "Bull case", "Bear case"]
     )
     with tab_memo:
         if st.session_state.memo_md:
@@ -442,16 +442,16 @@ elif st.session_state.error_msg and not st.session_state.running:
     if msg.lstrip().startswith(("🔨", "🔪", "🎯")):
         # A lab isn't finished yet — show the instructions as a gentle prompt.
         st.warning(msg)
-        st.caption("Finish the step above, save, then click **Validate Idea** again.")
+        st.caption("Finish the step above, save, then click **Validate idea** again.")
     else:
         st.error(f"Last run failed: {msg}")
 
 elif not st.session_state.running:
     st.info(
-        "👋 Describe your idea above, optionally add context, and click **Validate Idea**. "
-        "Three agents will research, argue, and deliver a decision memo you can download as PDF."
+        "Describe your idea, add any relevant context, and select **Validate idea**. "
+        "You will receive an evidence-backed assessment and a downloadable decision memo."
     )
-    with st.expander("💡 Example ideas to try"):
+    with st.expander("Example ideas"):
         st.markdown(
             "- A subscription box that mails a different rare hot sauce every month.\n"
             "- A Duolingo for learning to read sheet music in 5 minutes a day.\n"
