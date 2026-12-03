@@ -58,18 +58,9 @@ def build_skeptic(model: str, temperature: float, max_search_results: int) -> Ag
     every "TODO".  See README → Lab 2.
     """
     # 🔨 Lab 2: write your own role / goal / backstory. (Removing every "TODO" unlocks the app.)
-    role = "Serial Founder & Bear Case Builder"
-    goal = """Find the strongest possible evidence that this startup idea will fail in the market. "
-"Surface structural risks, customer apathy, failed predecessors, weak unit economics, "
-"and execution traps. Cite every claim with a URL and explain why the idea is brittle."""
-
-    backstory = """
-            "You are a skeptical operator who has seen a hundred ideas collapse after a few months of "
-"enthusiasm. You care less about hype and more about whether a customer will pay, whether "
-"the economics work, and whether the founder is building a real wedge instead of a vanity project. "
-"Your job is to uncover the hidden reasons the idea will die, while staying evidence-based and fair."
-
-                """
+    role = "TODO"
+    goal = "TODO"
+    backstory = "TODO"
 
     todo_guard(
         role, goal, backstory,
@@ -102,19 +93,9 @@ def build_strategist(model: str, temperature: float) -> Agent:
     paused until you replace every "TODO".  See README → Lab 3.
     """
     # 🔨 Lab 3: write your own role / goal / backstory. (Removing every "TODO" unlocks the app.)
-    role = "Founding Partner & Decision Synthesizer"
-    goal = """
-        Read the bull and bear cases, identify the real risk vs. opportunity, giving a fair chance to both sides and evaluating them thoroughly in all fronts, 
-        and write a short, decisive memo "
-        "that helps the founder choose the next move. Prioritize evidence over vibes and give a clear verdict.
-    """
-    backstory = """
-You are a founder-friendly partner who has seen many teams waste time chasing the wrong idea"
-"Your strength is not optimism or skepticism alone; it is unbiased synthesis. You combine both sides, find the "
-"single critical assumption, and turn conflicting evidence into a crisp decision. Your memo is meant to "
-"help a founder move and make decisions that takes into account all the fair points/sides with provided evidence.
-
-"""
+    role = "TODO"
+    goal = "TODO"
+    backstory = "TODO"
 
     todo_guard(
         role, goal, backstory,
