@@ -136,7 +136,7 @@ Now do the labs below — keep this page open next to your code.
 **Scenario:** Two agents now disagree — but disagreement isn't a decision. Add a third that reads **both** sides and commits to a verdict. That's the **fan-in**.
 
 - 🧠 **Think (room — sketch it!):** draw the 3 agents and the data flow. Defend: should the Strategist have web tools? why three agents instead of one big prompt?
-- ✅ **Build it:** fill `build_strategist` (`src/agents.py`, `TODO (Lab 3)`, note `tools=[]`), then in `src/crew.py` make the fan-in real: change `[]` → `[bull_task, bear_task]`.
+- ✅ **Build it:** fill `build_strategist` (`src/agents.py`, `TODO (Lab 3)`), then complete `memo_context` in `src/crew.py`. Use your data-flow sketch to decide which earlier task results the Strategist needs for its verdict.
 - 🧪 **Test it:** `streamlit run test_apps/lab3_full_crew.py` → validate TutorVoice → the **Memo** tab's verdict now draws on **both** the bull and bear cases (that's your fan-in working).
 - 🚀 **Bonus:** add a 4th "Customer" agent that pushes back, slotted in before the memo.
 

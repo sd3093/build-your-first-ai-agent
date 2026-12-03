@@ -102,8 +102,8 @@ def build_memo_task(
 ) -> Task:
     """✅ PROVIDED — synthesize the bull + bear cases into the final memo.
 
-    Note the `context=context_tasks` at the bottom: that's how this task RECEIVES
-    the outputs of the bull and bear tasks. You wire those up in crew.py (Hour 3).
+    The context parameter carries earlier task results into this memo.
+    Decide which results it needs when you wire the crew in Lab 3.
     """
     return Task(
         description=(

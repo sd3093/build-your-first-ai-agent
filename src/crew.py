@@ -41,15 +41,14 @@ def build_crew(
     strategist = build_strategist(model, max(0.2, temperature - 0.3))
 
     # 4) 🔨 TODO (Lab 3) — THE FAN-IN.
-    #    The memo task needs BOTH earlier tasks as its `context`, so the Strategist
-    #    can read what the Optimist and Skeptic found.
-    #    👉 Replace the empty list  []  with  [bull_task, bear_task]  on the next line.
-    memo_context = []  # ← TODO (Lab 3): change [] to [bull_task, bear_task]
+    #    Decide which earlier task results the Strategist needs for its verdict.
+    #    Use your data-flow sketch to complete the context below.
+    memo_context = []  # ← TODO (Lab 3): wire the research into the final decision.
     fan_in_guard(
         memo_context,
         message=(
-            "🎯 Lab 3 isn't finished yet — open src/crew.py and wire the fan-in: change "
-            "memo_context from [] to [bull_task, bear_task]. See README → Lab 3."
+            "🎯 Lab 3 isn't finished yet — open src/crew.py and complete memo_context "
+            "using your data-flow sketch. See README → Lab 3."
         ),
     )
     memo_task = build_memo_task(

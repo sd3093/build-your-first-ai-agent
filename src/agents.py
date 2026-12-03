@@ -101,7 +101,7 @@ def build_strategist(model: str, temperature: float) -> Agent:
         role, goal, backstory,
         message=(
             "🎯 Lab 3 isn't finished yet — open src/agents.py → build_strategist and "
-            "rewrite the TODO role / goal / backstory (keep tools=[]). See README → Lab 3."
+            "rewrite the TODO role / goal / backstory for the synthesis role. See README → Lab 3."
         ),
     )
 
@@ -109,7 +109,7 @@ def build_strategist(model: str, temperature: float) -> Agent:
         role=role,
         goal=goal,
         backstory=backstory,
-        tools=[],  # ← the synthesizer has NO tools. Leave this list empty.
+        tools=[],  # Synthesis uses the research already gathered.
         llm=_make_llm(model, temperature),
         verbose=True,
         allow_delegation=False,
