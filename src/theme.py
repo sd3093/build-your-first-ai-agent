@@ -1,4 +1,4 @@
-"""Early-2000s portal styling and reusable HTML snippets for the Streamlit app.
+"""Custom CSS + reusable HTML snippets to make the Streamlit app look distinctive.
 
 ✅ PROVIDED — you don't need to edit this file. It's the styling for app.py.
 """
@@ -11,40 +11,23 @@ CUSTOM_CSS = """
 <style>
 /* ---------- App-wide tone ---------- */
 :root {
-  --accent: #003399;
-  --accent-2: #226622;
-  --panel: #fffef5;
-  --panel-strong: #e4e8ef;
-  --border: #7f8fa6;
-  --text: #17233b;
-  --text-muted: #46546a;
+  --accent: #315bb5;
+  --accent-2: #24704d;
+  --panel: #ffffff;
+  --panel-strong: #eef2f7;
+  --border: #dbe3ec;
+  --text: #172b4d;
+  --text-muted: #526175;
 }
 
 html, body, .stApp {
-  font-family: Tahoma, Verdana, Arial, sans-serif !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif !important;
 }
 
 .stApp {
-  background: repeating-linear-gradient(
-    0deg, #dce3ed 0px, #dce3ed 2px, #e5eaf2 2px, #e5eaf2 4px
-  );
+  background: #f7f9fc;
   color: var(--text);
 }
-
-.stMainBlockContainer {
-  max-width: 1120px;
-}
-
-.stApp h1, .stApp h2, .stApp h3,
-.stApp input, .stApp textarea, .stApp button {
-  font-family: Tahoma, Verdana, Arial, sans-serif !important;
-}
-
-.stApp [data-testid="stMarkdownContainer"] a {
-  color: #003399;
-  text-decoration: underline;
-}
-.stApp [data-testid="stMarkdownContainer"] a:visited { color: #663399; }
 
 /* Hide default Streamlit chrome we don't need */
 #MainMenu, footer { visibility: hidden; }
@@ -52,31 +35,18 @@ header[data-testid="stHeader"] { background: transparent; }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 0 22px 18px;
-  border-radius: 0;
-  border: 2px outset #b6c2d3;
+  padding: 24px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
   background: var(--panel);
   margin-bottom: 16px;
-  box-shadow: 3px 3px 0 #9ba8ba;
-}
-.hero .portal-bar {
-  margin: 0 -22px 16px;
-  padding: 7px 12px;
-  background: linear-gradient(90deg, #00245c, #3565a1);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .hero h1 {
   font-size: clamp(26px, 3vw, 34px);
   margin: 0 0 8px;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.5px;
-  color: #00245c;
-  text-shadow: 1px 1px 0 #c4d1e5;
 }
 .hero p {
   color: var(--text-muted);
@@ -94,40 +64,35 @@ header[data-testid="stHeader"] { background: transparent; }
 .badge {
   font-size: 12px;
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--panel-strong);
   color: var(--text-muted);
   border: 1px solid var(--border);
 }
-.badge.green { background: #e4f0d6; color: #225522; border-color: #8da875; }
-.badge.warn  { background: #fff2bc; color: #684700; border-color: #b59945; }
+.badge.green { background: #edf7f0; color: #24704d; border-color: #b8d8c3; }
+.badge.warn  { background: #fff7e6; color: #835800; border-color: #e5ce98; }
 
 /* ---------- Agent cards ---------- */
 .agent-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 8px 0 4px; }
 .agent {
-  padding: 14px;
-  border-radius: 0;
-  border: 2px outset #b6c2d3;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
   background: var(--panel);
 }
 .agent.active {
-  background: #e2edff;
+  background: #eef3fc;
   border-color: var(--accent);
 }
 .agent.done {
-  background: #edf4e3;
-  border-color: #8da875;
+  background: #f3f9f5;
+  border-color: #b8d8c3;
 }
 .agent .role {
-  margin: -14px -14px 10px;
-  padding: 6px 10px;
-  background: #d4deed;
-  border-bottom: 1px solid var(--border);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00245c;
-  font-weight: 700;
+  color: var(--text-muted);
 }
 .agent .name {
   font-size: 17px;
@@ -152,7 +117,7 @@ header[data-testid="stHeader"] { background: transparent; }
   gap: 6px;
 }
 .dot {
-  width: 8px; height: 8px; border-radius: 0;
+  width: 8px; height: 8px; border-radius: 50%;
   background: #8a97a8;
   display: inline-block;
 }
@@ -165,7 +130,7 @@ header[data-testid="stHeader"] { background: transparent; }
 .verdict {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 14px;
-  border-radius: 0;
+  border-radius: 999px;
   font-weight: 700;
   font-size: 14px;
   margin: 4px 0 12px;
@@ -175,92 +140,48 @@ header[data-testid="stHeader"] { background: transparent; }
 .verdict.pivot{ background: #fff7e6; color: #835800; border-color: #e5ce98; }
 .verdict.pass { background: #fdf0f0; color: #a53434; border-color: #e6baba; }
 
-/* ---------- Forms and beveled buttons ---------- */
-.stApp [data-testid="stForm"] {
-  padding: 18px;
-  border: 2px groove #b6c2d3;
-  border-radius: 0;
-  background: var(--panel);
-}
-.stApp [data-baseweb="input"],
-.stApp [data-baseweb="textarea"],
-.stApp [data-baseweb="select"] > div {
-  border: 2px inset #b6c2d3 !important;
-  border-radius: 0 !important;
-  background: #ffffff !important;
-}
-.stApp input, .stApp textarea { color: var(--text) !important; }
-
+/* ---------- Buttons ---------- */
 .stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
-  border-radius: 0 !important;
-  border: 2px outset #b6c2d3 !important;
-  background: linear-gradient(#ffffff, #d4dce8) !important;
-  color: #17233b !important;
-  font-weight: 700 !important;
-}
-.stApp button[kind="primary"] {
-  background: linear-gradient(#426da8, #002f78) !important;
-  color: #ffffff !important;
-  border-color: #7593bc !important;
-}
-.stButton > button:active:not(:disabled),
-.stDownloadButton > button:active:not(:disabled),
-.stFormSubmitButton > button:active:not(:disabled) {
-  border-style: inset !important;
-}
-.stApp button:disabled { opacity: 0.55; }
-.stApp button:focus-visible, .stApp a:focus-visible {
-  outline: 2px solid #003399 !important;
-  outline-offset: 3px;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
 }
 
 /* ---------- Tabs ---------- */
 .stTabs [data-baseweb="tab-list"] {
-  gap: 3px;
+  gap: 6px;
   background: transparent;
 }
 .stTabs [data-baseweb="tab"] {
   background: var(--panel) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 0 !important;
+  border-radius: 8px !important;
   padding: 8px 16px !important;
   color: var(--text-muted) !important;
-  font-weight: 700;
+  font-weight: 500;
 }
 .stTabs [aria-selected="true"] {
-  background: #d4deed !important;
+  background: #eef3fc !important;
   border-color: var(--accent) !important;
   color: var(--accent) !important;
 }
 
 /* ---------- Sidebar polish ---------- */
 section[data-testid="stSidebar"] {
-  background: #e4e8ef !important;
-  border-right: 2px groove #b6c2d3;
-}
-section[data-testid="stSidebar"] h2 {
-  padding: 5px 8px;
-  background: #00245c;
-  color: #ffffff;
-  font-size: 15px;
+  background: var(--panel) !important;
+  border-right: 1px solid var(--border);
 }
 
 /* ---------- Status / code log ---------- */
 .stCode, pre {
-  border-radius: 0 !important;
+  border-radius: 10px !important;
   font-size: 12px !important;
-}
-.stApp [data-testid="stAlert"],
-.stApp [data-testid="stExpander"] {
-  border-radius: 0 !important;
-  border: 1px solid var(--border);
 }
 
 /* ---------- Result card ---------- */
 .result-card {
   padding: 18px 22px;
-  border-radius: 0;
-  border: 2px outset #b6c2d3;
+  border-radius: 10px;
+  border: 1px solid var(--border);
   background: var(--panel);
   margin-bottom: 12px;
 }
@@ -280,13 +201,12 @@ section[data-testid="stSidebar"] h2 {
 
 /* Subtle scrollbars */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #b6c2d3; border-radius: 0; }
+::-webkit-scrollbar-thumb { background: #c3cdd9; border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: #8a97a8; }
 
 @media (max-width: 700px) {
   .agent-row { grid-template-columns: 1fr; }
-  .hero { padding: 0 16px 16px; }
-  .hero .portal-bar { margin-left: -16px; margin-right: -16px; }
+  .hero { padding: 20px; }
 }
 </style>
 """
@@ -305,7 +225,6 @@ def hero(gemini_ok: bool) -> None:
     st.markdown(
         f"""
         <div class="hero">
-          <div class="portal-bar">Startup Research Portal :: Three-agent edition</div>
           <h1>Startup Idea Validator</h1>
           <p>Evaluate your idea with independent market research, a critical risk
           assessment, and a clear decision memo. Identify your riskiest assumption

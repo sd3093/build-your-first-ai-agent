@@ -43,7 +43,7 @@ def build_crew(
     # 4) 🔨 TODO (Lab 3) — THE FAN-IN.
     #    Decide which earlier task results the Strategist needs for its verdict.
     #    Use your data-flow sketch to complete the context below.
-    memo_context = [bull_task, bear_task]  # ← TODO (Lab 3): wire the research into the final decision.
+    memo_context = []  # ← TODO (Lab 3): wire the research into the final decision.
     fan_in_guard(
         memo_context,
         message=(

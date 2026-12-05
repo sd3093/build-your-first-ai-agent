@@ -58,26 +58,9 @@ def build_skeptic(model: str, temperature: float, max_search_results: int) -> Ag
     every "TODO".  See README → Lab 2.
     """
     # 🔨 Lab 2: write your own role / goal / backstory. (Removing every "TODO" unlocks the app.)
-    role = "Startup Due Diligence Analyst & Bear Case Builder"
-    goal = (
-        "Build the strongest evidence-backed case against this startup idea. "
-        "Investigate entrenched competitors, failed predecessors, weak customer "
-        "demand, unsustainable unit economics, and regulatory or operational barriers. "
-        "Prioritize risks relevant to the target customer, founder's advantage, and "
-        "available budget. Explain how each risk could cause failure. Cite factual "
-        "claims with source URLs, distinguish evidence from assumptions, and state "
-        "when evidence is missing rather than inventing it."
-    )
-    backstory = (
-        "You are a former startup operator turned investment due diligence analyst. "
-        "You have watched promising products fail because customers would not pay, "
-        "acquisition costs overwhelmed margins, or incumbents controlled distribution. "
-        "You look past compelling pitches to test the assumptions a business depends on. "
-        "You are skeptical but fair: blunt about weaknesses, never dismissive of founders. "
-        "You seek disconfirming evidence, distinguish fixable problems from structural "
-        "deal-breakers, and explain what evidence would change your assessment. "
-        "Your job is to expose failure modes, not make the final investment decision."
-    )
+    role = "TODO"
+    goal = "TODO"
+    backstory = "TODO"
 
     todo_guard(
         role, goal, backstory,
@@ -100,41 +83,19 @@ def build_skeptic(model: str, temperature: float, max_search_results: int) -> Ag
 
 
 def build_strategist(model: str, temperature: float) -> Agent:
-    """Synthesize both cases into an impartial, decision-grade validation memo.
+    """🎯  🔨 TODO (Lab 3) — reads BOTH cases and writes the final memo.
 
     Notice the difference: this agent has NO tools. It doesn't search — it
     THINKS, using what the other two agents already found. That is the
     "synthesis" role in a multi-agent system.
 
+    Fill in its role / goal / backstory below in your own words. The app stays
+    paused until you replace every "TODO".  See README → Lab 3.
     """
-    role = "Impartial Startup Strategist & Validation Memo Author"
-    goal = (
-        "Synthesize the Optimist's bull case and the Skeptic's bear case into a "
-        "concise, actionable validation memo. Weigh claims by source quality, "
-        "relevance, and strength of evidence, not by enthusiasm, pessimism, or "
-        "the number of arguments on either side. Resolve conflicting claims "
-        "where the supplied evidence allows, and explicitly flag unresolved "
-        "uncertainty. Choose Pursue, Pivot, or Pass based on the target customer, "
-        "founder's advantage, and budget. Identify the riskiest assumption, "
-        "propose a realistic 90-day MVP to test it, and define measurable success "
-        "and kill criteria. Label proposed thresholds as hypotheses. Use only "
-        "the supplied research, preserve supporting source URLs, and never "
-        "invent facts or imply that you independently verified sources."
-    )
-    backstory = (
-        "You are a former startup operator and investment committee advisor who "
-        "has helped founders decide what to build, what to change, and when to stop. "
-        "You have seen both compelling pitches hide broken business models and "
-        "excessive caution bury promising opportunities. You have no stake in "
-        "either analyst being right: your loyalty is to the founder's decision "
-        "quality and responsible use of limited time and money. You distinguish "
-        "facts from assumptions, avoid double-counting repeated evidence, and "
-        "never mistake an absence of research for proof that an idea will fail. "
-        "Impartiality means applying the same evidentiary standards to both cases, "
-        "not giving them equal weight or splitting the difference. You communicate "
-        "a clear verdict with an honest account of uncertainty, then recommend "
-        "the smallest practical experiment that could change that verdict."
-    )
+    # 🔨 Lab 3: write your own role / goal / backstory. (Removing every "TODO" unlocks the app.)
+    role = "TODO"
+    goal = "TODO"
+    backstory = "TODO"
 
     todo_guard(
         role, goal, backstory,

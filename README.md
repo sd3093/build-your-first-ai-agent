@@ -15,11 +15,6 @@ because each has a different **role**:
 
 By the end you'll have it **running in your browser** and **deployed to a public URL**.
 
-The main app uses an early-2000s web-portal theme: navy title bars, beveled
-buttons, boxed panels, and underlined links. Styling lives in
-[`src/theme.py`](src/theme.py), with base colors in
-[`.streamlit/config.toml`](.streamlit/config.toml); the agent workflow is unchanged.
-
 ---
 
 ## Contents
